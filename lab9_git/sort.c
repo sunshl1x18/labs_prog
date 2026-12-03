@@ -1,4 +1,3 @@
-//bubble sort
 void sort(int *a, int n)
 {
     for (int i = 0; i < n-1; i++)
