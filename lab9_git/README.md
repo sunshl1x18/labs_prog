@@ -1,142 +1,403 @@
--Оценка 3-
-1. Вывод  начального git status:
+# Лабораторная работа 9. Git
 
-![git status](img/3_1.png) 
+Репозиторий: https://github.com/sunshl1x18/labs_prog
 
-2. Вывод начального git log:
+Папка лабораторной: `lab9_git`
 
-![git status](img/3_2.png)
+---
+# Оценка 3
 
-3. Создаем файл sort.c с функцией сортировки: 
+## Файлы, индекс (stage) и коммиты
 
-![git status](img/3_3.png)
+### 1. Используйте git status, чтобы узнать, на какой ветке вы находитесь
 
-4. Файл sort.c находится в Untracked files(красный):
+![step 1](img/3_1.png) 
 
-![git status](img/3_4.png)
+### 2. Как выглядит git log?
 
-5. Добавляем файл в область stage(add):
+![step 2](img/3_2.png)
 
-![git status](img/3_5.png)
+### 3. Создайте файл sort.c и вставьте туда код функции любой сортировки
 
-6. Теперь sort.c находится в Сhanges to be committed(зелёный):
+![step 3](img/3_3.png)
 
-![git status](img/3_6.png)
+### 4. Как сейчас выглядит вывод git status?
 
-7. Коммитим изменение:
+Команда: `git status`
 
-![git status](img/3_7.png)
+Файл `sort.c` находится в разделе **Untracked files**: он есть в папке, но Git за ним ещё не следит.
 
-8. Теперь git status выводит "nothing to commit, working tree clean": 
+### 5. Добавьте файл в область stage (add)
 
-![git status](img/3_8.png)
+Команда: `git add sort.c`
 
-9. Добавляем комментарий в файл:
+### 6. Как сейчас выглядит git status?
 
-![git status](img/3_9.png)
+![step 6](img/3_6.png)
 
-10. После добавления комментария файл переносится в Changes not staged for commit(красный):
+### 7. Закоммитить файл в репозиторий
 
-![git status](img/3_10.png)
+![step 7](img/3_7.png)
 
-11. Добавляем изменение файла(add):
+### 8. Как сейчас выглядит git status?
 
-![git status](img/3_11.png)
+![step 8](img/3_8.png)
 
-12. После добавления add git status выводит "nothing to commit, working tree clean":
+### 9. Добавить комментарий с любым текстом в этот же файл
 
-![git status](img/3_12.png)
+![step 9](img/3_9.png)
 
-13. Изменяем файл(удаляем комментарий):
+### 10. Как сейчас выглядит git status?
 
-![git status](img/3_13.png)
+![step 10](img/3_10.png)
 
-14. Коммитим второе изменение:
+### 11. Добавьте (add) изменение файла
 
-![git status](img/3_14.png)
+![step 11](img/3_11.png)
 
-15. Из-за того, что не делали add, коммит не фиксирует второе изменение, оно остается в Changes not staged. В журнале отражаются все сохранения:
+### 12. Как сейчас выглядит git status?
 
-![git status](img/3_151.png)
+![step 12](img/3_12.png)
 
-![git status](img/3_15.png)
+Выводит `nothing to commit, working tree clean`.
 
-16. Коммитим последнее изменение:
+### 13. Измените файл ещё раз
 
-![git status](img/3_16.png)
+![step 13](img/3_13.png)
 
-17. Пуш:
+Изменяем файл(удаляем комментарий).
 
-![git status](img/3_17.png)
+### 14. Сделайте коммит
 
--Ветки-
+![step 14](img/3_14.png)
 
-1. Создаем ветку mybranch:
+### 15. Как сейчас выглядит status? Журнал (log)?
 
-![git status](img/3.1_1.png)
+![step 15](img/3_151.png)
 
-2. 
+![step 15](img/3_15.png)
 
-![git status](img/3.1_2.png)
+Из-за того, что не делали `git add`, коммит не фиксирует второе изменение, оно остается в `Changes not staged`. В журнале отражаются все сохранения.
 
-3. Переключаемся на ветку mybranch:
+### 16. Добавьте в stage и закоммитьте последнее изменение
 
-![git status](img/3.1_3.png)
+![step 16](img/3_16.png)
 
-4. 
+### 17. Запушим на удалённый репо (git push)
 
-![git status](img/3.1_4.png)
+Команда: `git push`
 
-![git status](img/3.1_4(2).png)
+## Ветки
 
-5. 
+### 1. Создайте новую ветку mybranch
 
-![git status](img/3.1_5.png)
+![branch 1](img/3.1_1.png)
 
-6. 
+### 2. Снова используйте git branch, чтобы увидеть новую ветку
 
-![git status](img/3.1_6.png)
+![branch 2](img/3.1_2.png)
 
-7. 
+### 3. Переключитесь на новую ветку
 
-![git status](img/3.1_7.png)
+Команда: `git switch mybranch`
 
-8. 
+### 4. Как изменяется вывод git status при переключении между master и новой веткой? 
 
-![git status](img/3.1_8.png)
+![branch 4](img/3.1_4.png)
 
-9. 
+![branch 4](img/3.1_4(2).png)
 
-![git status](img/3.1_9.png)
+### 5. Убедитесь, что вы находитесь на своей ветке mybranch
 
-10. 
+Команда: `git status`
 
-![git status](img/3.1_10.png)
+### 6. Создайте файл с именем file1.txt и своим именем
 
-11. 
+![branch 6](img/3.1_6.png)
 
-![git status](img/3.1_11.png)
+### 7. Добавьте файл и закоммитьте это изменение 
 
-12. 
+![branch 7](img/3.1_7.png)
 
-![git status](img/3.1_12.png)
+### 8. Используйте git log --oneline --graph, чтобы увидеть, что ветка указывает на новый коммит
 
-13. 
+![branch 8](img/3.1_8.png)
 
-![git status](img/3.1_13.png)
+### 9. Вернитесь к ветке master
 
-14. 
+![branch 9](img/3.1_9.png)
 
-![git status](img/3.1_14.png)
+### 10. Используйте git log --oneline --graph, что изменилось?
 
-15. 
+![branch 10](img/3.1_10.png)
 
-![git status](img/3.1_15.png)
+### 11. Создайте новый файл file2.txt и закоммитьте его
 
-16. 
+![branch 11](img/3.1_11.png)
 
-![git status](img/3.1_16.png)
+### 12. Используйте git log --oneline --graph --all
 
-17. 
+![branch 12](img/3.1_12.png)
 
-![git status](img/3.1_17.png)
+### 13. Переключитесь на вашу ветку mybranch 
+
+![branch 13](img/3.1_13.png)
+
+### 14. Наш file2.txt пропа
+
+![branch 14](img/3.1_14.png)
+
+### 15. Используйте git diff mybranch master, чтобы увидеть разницу между двумя ветками 
+
+![branch 15](img/3.1_15.png)
+
+### 16. Добавить текстовый документ со скриншотами в ветку mybranch, закоммитить и запушить
+
+```
+git add sort.c
+git commit -m "Add comment 2"
+```
+
+### 17. Убедиться, что в github.com две ветки master и mybranch. Запушить master
+
+```
+git switch main
+git push
+```
+
+---
+
+# Оценка 4
+
+## git diff, staged и restore
+
+### 1. Переключитесь на ветку mybranch
+
+Команда: `git switch mybranch`
+
+### 2. Перезапишите содержимое в sort.c, добавив функцию main()
+
+Добавим `main()` с массивом `int a[] = {4, 2, 0, 7};` и вызовом функции сортировки.
+
+### 3. Что вам говорит git diff?
+
+![o4 3](img/4_3.png)
+
+Показывает добавленный `main()`: изменение есть в рабочей папке, но в индекс не добавлено.
+
+### 4. Что вам говорит git diff --staged? Пустой?
+
+![o4 4](img/4_4.png)
+
+Пустой, потому что в индексе ничего нет.
+
+### 5. Добавьте в staged файл sort.c
+
+![o4 5](img/4_5.png)
+
+### 6. Что вам говорит git diff?
+
+![o4 6](img/4_6.png)
+
+Пусто, потому что рабочая папка совпадает с индексом.
+
+### 7. Что вам говорит git diff --staged?
+
+![o4 7](img/4_7.png)
+
+Показывает все добавленные строки (разницу между индексом и последним коммитом).
+
+### 8. Удалите любое из чисел в массиве в sort.c
+
+Удаляем число `2` из массива и сохраняем файл.
+
+### 9. Что вам говорит git diff?
+
+![o4 9](img/4_9.png)
+
+Показывает только удалённое число.
+
+### 10. Что вам говорит git diff --staged?
+
+![o4 10](img/4_10.png)
+
+По-прежнему показывает `main()` с полным массивом.
+
+### 11. Объясните, что происходит
+
+`git diff` сравнивает рабочую папку с индексом. `git diff --staged` сравнивает индекс с последним коммитом. Мы проиндексировали одну версию файла, а потом изменили его ещё раз, поэтому у файла две "версии" с разными изменениями.
+
+### 12. Запустите git status и обратите внимание, что sort.c присутствует дважды
+
+![o4 12](img/4_12.png)
+
+`sort.c` встречается дважды: в **Changes to be committed** и **Changes not staged for commit**.
+
+### 13. Запустите git restore --staged sort.c, чтобы отменить индексацию изменения
+
+Команда: `git restore --staged sort.c`
+
+### 14. Что вам теперь говорит git status?
+
+Файл убран из индекса, но правки в рабочей папке сохранились. Теперь `sort.c` только в  **Changes not staged for commit**.
+
+### 15. Индексируйте изменение (add) и сделайте коммит
+
+```
+git add sort.c
+git commit -m "Add main to sort.c"
+```
+
+### 16. Как выглядит журнал?
+
+Команда: `git log --oneline --graph`
+
+![o4 16](img/4_16.png)
+
+Новый коммит `Add main to sort.c` находится сверху.
+
+### 17. Добавьте в sort.c в main() printf("hello git\n");
+
+Добавим строку `printf("hello git\n");` в `main()` и сохраним файл.
+
+### 18. Каково содержимое sort.c?
+
+![o4 18](img/4_18.png)
+
+`cat sort.c` показывает файл со строкой `printf`.
+
+### 19. Что нам говорит git status?
+
+![o4 19](img/4_19.png)
+
+Показывает статус `modified, not staged`
+
+### 20. Запустите git restore sort.c
+
+![o4 20](img/4_20.png)
+
+### 21. Каково содержимое sort.c?
+
+![o4 21](img/4_21.png)
+
+`restore` безвозвратно откатывает файл до версии из индекса(до последнего коммита).
+
+### 22. Что нам говорит git status?
+
+![o4 22](img/4_22.png)
+
+`nothing to commit, working tree clean`.
+
+### 23. Запушить на удалённый репо ветку
+
+Команда: `git push`
+
+---
+
+## Ветки и ff-merge
+
+Все действия этого раздела выполнены на ветке `main`.
+
+### 1. Создать файл greeting.txt, проиндексировать и закоммитить с сообщением "Add file greeting.txt"
+
+```
+git add greeting.txt
+git commit -m "Add file greeting.txt"
+```
+
+### 2. Добавить в этот файл слово hello, проиндексировать и закоммитить с текстом "Add content to greeting.txt"
+
+```
+git add greeting.txt
+git commit -m "Add content to greeting.txt"
+```
+
+### 3. Создайте ветку с именем feature/uppercase
+
+Команда: `git branch feature/uppercase`
+
+### 4. Переключитесь на эту ветку
+
+Команда: `git switch feature/uppercase`
+
+### 5. Каков вывод git status?
+
+![ff 5](img/4.1_5.png)
+
+`On branch feature/uppercase`, `nothing to commit`.
+
+### 6. Отредактируйте greeting.txt, чтобы он содержал приветствие в верхнем регистре (HELLO)
+
+Заменим `hello` на `HELLO` и сохраним файл.
+
+### 7. Добавьте файл greeting.txt и закоммитьте
+
+```
+git add greeting.txt
+git commit -m "Uppercase greeting"
+```
+
+### 8. Каков вывод git branch?
+
+![ff 8](img/4.1_8.png)
+
+### 9. Каков вывод git log --oneline --graph --all
+
+![ff 9](img/4.1_9.png)
+
+`feature/uppercase` на один коммит впереди `main` линия графа прямая.
+
+### 10. Переключитесь на главную ветку
+
+Команда: `git switch main`
+
+### 11. Используйте cat, чтобы увидеть содержимое файла greeting.txt
+
+![ff 11](img/4.1_11.png)
+
+В `main` всё ещё `hello`
+
+### 12. Сравните ветки
+
+![ff 12](img/4.1_12.png)
+
+Видна замена `hello` на `HELLO`.
+
+### 13. Объедините ветки
+
+![ff 13](img/4.1_13.png)
+
+Поскольку `main` не менялось, будет `Fast-forward`: Git просто переносит указатель `main` вперёд, без нового коммита слияния.
+
+### 14. Используйте cat, чтобы увидеть содержимое файла greeting.txt
+
+![ff 14](img/4.1_14.png)
+
+Теперь в файле `HELLO`.
+
+### 15. Удалите ветку с заглавными буквами (feature/uppercase)
+
+Команда: `git branch -d feature/uppercase`
+
+### 16. Смержить ветку mybranch в master (git merge)
+
+Команда: `git merge mybranch -m "Merge mybranch"`
+
+
+![ff 16](img/4.1_16.png)
+
+Здесь ветки разошлись, потому что в каждой были свои коммиты. Git создал отдельный коммит слияния, а не fast-forward. Конфликтов не было, так как ветки меняли разные файлы.
+
+### 17. Что выводит git log --oneline --graph --all?
+
+![ff 17](img/4.1_17.png)
+
+Виден коммит слияния `Merge mybranch` с двумя родителями.
+
+### 18. Запушить изменения ветки master на удалённый репо
+
+Команда: `git push`
+
+### 19. Запушить документ с результатами вашей работы
+
+Этот `README.md` запушен в `main`.
