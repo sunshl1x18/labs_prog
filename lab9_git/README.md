@@ -401,3 +401,163 @@ git commit -m "Uppercase greeting"
 ### 19. Запушить документ с результатами вашей работы
 
 Этот `README.md` запушен в `main`.
+
+---
+
+# Оценка 5
+
+## Конфликт слияния в file.txt
+
+### 1. Создать ветку branch1, переключиться на неё
+
+![c1 1](img/5_1.png)
+
+### 2. Выполнить команду echo "This is a relevant fact" > file.txt
+
+![c1 2](img/5_2.png)
+
+### 3. Закоммитить это изменение
+
+```
+git add file.txt
+git commit -m "Add relevant fact"
+```
+
+### 4. Переключиться на главную ветку и выполнить echo "This is an indispensable truth!" > file.txt
+
+![c1 4](img/5_4.png)
+
+### 5. Закоммитить изменения в master
+
+```
+git add file.txt
+git commit -m "Add indispensable truth"
+```
+
+### 6. Каков вывод git log --oneline --graph --all
+
+
+![c1 6](img/5_6.png)
+
+Граф показывает расхождение: два коммита на разных ветках от общего предка.
+
+### 7. Использовать git merge, чтобы смержить ветку branch1 в master
+
+![c1 7](img/5_7.png)
+
+Git сообщил `CONFLICT (add/add)` и `Automatic merge failed`: в ветках создан один и файл, но с разным содержимым. Git не знает, какую версию оставить.
+
+### 8. Что показывает git status?
+
+![c1 8](img/5_8.png)
+
+`You have unmerged paths`, файл указан как `both added: file.txt`.
+
+### 9. Посмотреть содержимое file.txt и исправить конфликт
+
+![c1 9](img/5_9.png)
+
+![c1 9](img/5_9(2).png)
+
+Маркер `<<<<<<< HEAD` отмечает версию из `main`, `>>>>>>> branch1` отмечает версию из `branch1`, между ними `=======`. В VS Code выбираем вариант «Принять оба изменения» и сохраняем файл.
+
+![c1 9](img/5_9(3).png)
+
+Маркеров в файле не осталось.
+
+```
+git add file.txt
+git commit -m "Resolve conflict in file.txt"
+```
+
+### 10. Что показывает git log --oneline --graph?
+
+![c1 10](img/5_10.png)
+
+Появился коммит слияния `Resolve conflict in file.txt` с двумя родителями.
+
+### 11. Запушить изменения
+
+Команда: `git push`
+
+---
+
+## Конфликт слияния в mergesort.py
+
+### 1. Находясь в ветке master создать файл mergesort.py с содержимым из base.py
+
+Создадим `mergesort.py` с кодом из `base.py`.
+
+### 2. Проиндексировать файл и закоммитить
+
+```
+git add mergesort.py
+git commit -m "Add mergesort base"
+```
+
+### 3. Создать новую ветку Mergesort-Impl и переключиться на неё
+
+Команда: `git switch -c Mergesort-Impl`
+
+### 4. Содержимое файла mergesort.py заменить на код из righty.py
+
+Заменим всё содержимое файла кодом из `righty.py`.
+
+### 5. Коммитим изменения
+
+```
+git add mergesort.py
+git commit -m "Mergesort righty"
+```
+
+### 6. Переключаемся на master и меняем все содержимое mergesort.py на lefty.py
+
+```
+git switch main
+```
+
+Заменим всё содержимое файла кодом из `lefty.py`.
+
+### 7. Коммитим изменения
+
+```
+git add mergesort.py
+git commit -m "Mergesort lefty"
+```
+
+### 8. Что показывает git log --oneline --graph?
+
+
+![c2 8](img/5.1_8.png)
+
+В графе видна развилка: общий коммит с `base` и два разных коммита на `main` и `Mergesort-Impl`.
+
+### 9. Что показывает git branch?
+
+![c2 9](img/5.1_9.png)
+
+### 10. Смержить Mergesort-Impl в master
+
+![c2 10](img/5.1_10.png)
+
+`CONFLICT (content): Merge conflict in lab9_git/mergesort.py`. Версии отличаются порядком строк в `merge_sort2` и именем переменной в `merge_sort4`.
+
+### 11. После исправления всех merge конфликтов запушить в master изменения
+
+Во всех блоках конфликта выбираем одну и ту же версию, чтобы имена переменных не перемешались.
+
+![c2 11](img/5.1_11.png)
+
+Проверим, что файл запускается без ошибок:
+
+![c2 11](img/5.1_11(2).png)
+
+```
+git add mergesort.py
+git commit -m "Resolve mergesort conflict"
+git push
+```
+
+### 12. Запушить документ с результатами вашей работы
+
+Итоговый `README.md` запушен в `main`. На GitHub опубликованы ветки `main`, `mybranch`, `branch1`, `Mergesort-Impl`.
